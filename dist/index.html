@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>fieldQ · Replay Studio</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <strong
+      ><svg width="36" height="36" viewBox="0 0 36 36">
+        <path
+          fill="#9673ff"
+          fill-rule="evenodd"
+          d="M18 1a17 17 0 1 0 0 34 17 17 0 1 0 0-34M18 8a10 10 0 1 0 0 20 10 10 0 1 0 0-20"
+        />
+        <path
+          d="M17 18h9l10 16h-9z"
+          fill="#9673ff"
+          stroke="#0c0d12"
+          stroke-width="2"
+        /></svg
+      >fieldQ</strong
+    >
+    <nav>
+      <button id="studio" class="on">
+        <i data-lucide="clapperboard"></i>Replay Studio</button
+      ><button id="stats">
+        <i data-lucide="chart-no-axes-column"></i>Analytics</button
+      ><button id="library"><i data-lucide="folder-open"></i>Library</button>
+    </nav>
+    <button class="primary" id="upload">
+      <i data-lucide="upload"></i>Upload replay</button
+    ><input type="file" hidden id="file" accept=".replay" />
+  </header>
+  <main>
+    <section>
+      <h1 id="title">Blue vs Orange</h1>
+      <span id="sample">Sample replay</span><span id="mode"></span
+      ><button id="keys" title="Keyboard shortcuts">
+        <i data-lucide="keyboard"></i>
+      </button>
+    </section>
+    <div hidden id="overview">
+      <div><strong>Match analysis</strong><span id="totals"></span></div>
+      <select id="scope" aria-label="Analyze player"></select>
+    </div>
+    <div id="insights" hidden></div>
+    <div id="arenaInfo"></div>
+    <div id="layout">
+      <article id="viewer">
+        <div id="arena">
+          <div id="score"><b>0</b><time>5:00</time><b>0</b></div>
+          <div id="map"></div>
+          <div id="focus" hidden></div>
+          <div id="cam">
+            <i data-lucide="video"></i
+            ><select aria-label="Camera" id="camera"></select
+            ><i data-lucide="chevron-down"></i>
+          </div>
+          <button id="layers" title="Overlays">
+            <i data-lucide="layers"></i>Overlays
+          </button>
+          <div id="goalNotice" hidden role="status"></div>
+          <div id="options" hidden>
+            <label
+              ><input type="checkbox" id="cinematic" checked /> Cinematic
+              cameras</label
+            >
+            <label
+              ><input type="checkbox" id="skipGoals" checked /> Skip goal
+              downtime</label
+            >
+            <label
+              >Lighting
+              <select id="lighting">
+                <option>Auto</option>
+                <option>Daylight</option>
+                <option>Midnight</option>
+                <option>Sunset</option>
+              </select></label
+            >
+            <label
+              ><input type="checkbox" checked id="timers" /> Pad
+              countdowns</label
+            >
+            <div id="padNote"></div>
+            <label><input type="checkbox" id="radar" checked /> Mini-map</label>
+            <label
+              ><input type="checkbox" checked id="names" /> Player names</label
+            ><label
+              ><input type="checkbox" checked id="trails" /> Movement
+              trails</label
+            ><label><input type="checkbox" id="boost" /> Boost levels</label>
+          </div>
+        </div>
+        <footer>
+          <div class="controls">
+            <button id="prev" title="Back 5 seconds">
+              <i data-lucide="rotate-ccw"></i></button
+            ><button id="play" aria-label="Play">
+              <i data-lucide="play"></i></button
+            ><button id="next" title="Forward 5 seconds">
+              <i data-lucide="rotate-cw"></i></button
+            ><span id="elapsed"></span><span id="duration"></span
+            ><button id="earlier" title="Previous flag">
+              <i data-lucide="skip-back"></i></button
+            ><button id="later" title="Next flag">
+              <i data-lucide="skip-forward"></i></button
+            ><button id="speed">1×</button
+            ><button id="bookmark" title="Bookmark moment">
+              <i data-lucide="bookmark"></i></button
+            ><button id="full" title="Fullscreen">
+              <i data-lucide="maximize"></i>
+            </button>
+          </div>
+          <div id="track">
+            <div id="markers"></div>
+            <input
+              aria-label="Timeline"
+              type="range"
+              min="0"
+              step=".01"
+              id="seek"
+            />
+            <div id="ticks"></div>
+          </div>
+        </footer>
+      </article>
+      <aside>
+        <h2>
+          <i data-lucide="flag"></i>Review flags <small id="count"></small
+          ><button id="filter" title="Flag guide">
+            <i data-lucide="book-open"></i>
+          </button>
+        </h2>
+        <div id="summary"></div>
+        <div id="tools">
+          <select id="who" aria-label="Player"></select
+          ><select id="issue" aria-label="Flag type"></select>
+        </div>
+        <div id="filters" hidden></div>
+        <div id="list"></div>
+      </aside>
+      <div id="decision" hidden></div>
+    </div>
+    <div id="players"></div>
+    <div id="patterns" hidden></div>
+    <div id="report" hidden></div>
+  </main>
+  <dialog>
+    <button id="close" aria-label="Close">×</button>
+    <div id="content"></div>
+  </dialog>
+  <script src="lucide.min.js"></script>
+  <script type="module" src="app.js"></script>
+</html>

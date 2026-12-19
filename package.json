@@ -1,0 +1,12 @@
+{
+  "name": "fieldq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test studio.test.mjs && node --check dist/app.js && node --check dist/scene.js && node --check dist/worker.js",
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

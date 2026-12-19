@@ -1,0 +1,5 @@
+node_modules/
+*.replay
+.env*
+.DS_Store
+*.log
